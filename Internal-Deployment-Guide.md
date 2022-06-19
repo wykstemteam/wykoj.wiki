@@ -22,9 +22,7 @@
      - All traffic: My IP
      - HTTP & HTTPS & MYSQL/Aurora: Anywhere - IPv4
    - Associate it with an Elastic IP address
-7. Create Route 53 hosted zone for owo.idv.hk
-   - Go to domain name registrar and configure NS records
-   - Add an A record: wykoj.owo.idv.hk -> IP address of EC2 instance
+7. Add an A record: wykoj.jonowo.dev -> IP address of EC2 instance through domain name registrar
 
 ## 12 Easy Steps to Set Up WYKOJ Website Server (Ubuntu 20.04)
 ### 1. SSH into server
@@ -120,14 +118,14 @@ server_names_hash_bucket_size 64;  # Uncomment
 ```
 
 ```bash
-sudo nano sites-available/wykoj.owo.idv.hk
+sudo nano sites-available/wykoj.jonowo.dev
 ```
 
 ```bash
-# File: /etc/nginx/sites-available/wykoj.owo.idv.hk
+# File: /etc/nginx/sites-available/wykoj.jonowo.dev
 server {
     listen 80;
-    server_name wykoj.owo.idv.hk;
+    server_name wykoj.jonowo.dev;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -147,7 +145,7 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/wykoj.owo.idv.hk /etc/nginx/sites-enabled
+sudo ln -s /etc/nginx/sites-available/wykoj.jonowo.dev /etc/nginx/sites-enabled
 sudo nginx -t
 sudo systemctl restart nginx
 ```
