@@ -3,8 +3,7 @@
 - A file transfer client (e.g. WinSCP)
 
 ## Update Production Code
-1. Transfer all updated files using file transfer client
-   - Do not use `git` or `gh`, it will wipe `wykoj/config.json` and `wykoj/static/profile_pics`
+1. Run `git pull origin main`
 2. Run `tmux a -t wykoj` to attach to tmux session
 3. `Ctrl+C` to terminate hypercorn
 4. Run `hypercorn -b 0.0.0.0:3000 "wykoj:create_app()"`
