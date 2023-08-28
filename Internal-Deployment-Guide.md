@@ -149,6 +149,8 @@ sudo nginx -t
 sudo systemctl restart nginx
 ```
 
+Do this again for rockleeisbald.jonowo.dev if there is time.
+
 ### 12. Enable HTTPS with certbot
 ```bash
 sudo snap install core
