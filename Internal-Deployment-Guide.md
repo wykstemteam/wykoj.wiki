@@ -5,8 +5,8 @@
 ## Update Production Code
 1. Run `git pull origin main`
 2. Run `tmux a -t wykoj` to attach to tmux session
-3. `Ctrl+C` to terminate hypercorn
-4. Run `hypercorn -b 0.0.0.0:3000 "wykoj:create_app()"`
+3. `Ctrl+C` to terminate uvicorn
+4. Run `uvicorn --host 0.0.0.0 --port 3000 --factory "wykoj:create_app"`
 5. `Ctrl+B D` to detach from session
 
 ## AWS Migration
@@ -100,7 +100,7 @@ Transfer your local copy of `wykoj/config.json` and `wykoj/static` to the server
 ### 10. Run wykoj on tmux session
 ```bash
 tmux new -s wykoj
-hypercorn -b 0.0.0.0:3000 "wykoj:create_app()"
+uvicorn --host 0.0.0.0 --port 3000 --factory "wykoj:create_app"
 ```
 
 `Ctrl+B D` to detach from session.
