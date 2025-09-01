@@ -91,7 +91,7 @@ cd wykoj
 git submodule init
 git submodule update
 git submodule foreach git pull origin master
-pip install -Ur requirements.txt
+pip install -r requirements.txt
 sudo ln -s ~/wykoj/502.html /var/www/html
 ```
 
